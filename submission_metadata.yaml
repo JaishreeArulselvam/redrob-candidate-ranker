@@ -1,0 +1,57 @@
+team_name: "jaishree-arulselvam"
+
+primary_contact:
+  name: "Jaishree Arulselvam"
+  email: "jaishree.arulselvam220806@gmail.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Jaishree Arulselvam"
+    email: "jaishree.arulselvam220806@gmail.com"
+    role: "Solo Participant — ML Engineer"
+
+github_repo: "https://github.com/jaishree-arulselvam/redrob-candidate-ranker"
+
+sandbox_link: "https://colab.research.google.com/YOUR_NOTEBOOK_LINK"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Local Linux / Cloud CPU"
+  cpu_cores: 4
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Ubuntu 24.04"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Claude"
+
+ai_usage_summary: |
+  Used Claude (Anthropic) for development assistance, architecture review,
+  and reasoning string logic design. All engineering decisions, signal
+  weighting, and feature design were made by the participant.
+  No candidate data was fed to any external LLM during the ranking step.
+
+methodology_summary: |
+  Multi-signal hybrid scoring system with 5 components:
+  (1) Skill match — JD-required skills matched against candidate skills
+  with proficiency, duration, and endorsement weighting plus assessment scores.
+  (2) Career trajectory — product company history, AI/ML role detection,
+  consulting-only penalty.
+  (3) Experience fit — graduated scoring around the 5-9 year JD sweet spot.
+  (4) Behavioral signals — 23 Redrob platform signals including recency,
+  response rate, notice period, GitHub activity, and location fit.
+  (5) Honeypot detection — automatic flagging of impossible profiles.
+  Final score = 0.40*skill + 0.25*career + 0.20*experience + 0.15*behavioral.
+  Runtime ~2 minutes for 100K candidates on CPU-only with no network access.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
